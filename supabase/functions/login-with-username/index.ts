@@ -58,10 +58,16 @@ Deno.serve(async (req) => {
   const auth = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
     auth: { persistSession: false },
   });
-  const { data, error } = await auth.auth.signInWithPassword({ email, password });
+  let { data, error } = await auth.auth.signInWithPassword({ email, password });
+
+  // 메일 인증 없이 쓰기로 해서, 예전에 '미확인'으로 남은 계정은 여기서 확인 완료로 바꾸고 다시 로그인
+  // (비밀번호가 틀리면 Supabase가 'Invalid login credentials'를 주므로, 이 경우는 비밀번호가 맞은 경우예요)
+  if (error && error.message.includes('Email not confirmed')) {
+    await admin.auth.admin.updateUserById(profile.id, { email_confirm: true });
+    ({ data, error } = await auth.auth.signInWithPassword({ email, password }));
+  }
 
   if (error) {
-    if (error.message.includes('Email not confirmed')) return reply({ error: 'email_not_confirmed' });
     if (error.status === 429) return reply({ error: 'rate_limited' });
     return reply({ error: 'invalid_credentials' });
   }

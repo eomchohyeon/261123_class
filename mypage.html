@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>내 정보 · MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a href="index.html" class="logo">MELLOW BEAN</a>
+    <a href="index.html" class="auth-back">← 메인으로</a>
+  </header>
+
+  <!-- 로그인 확인 전에는 숨겨 두고, 회원이면 mypage.js가 보여줘요.
+       로그인하지 않았으면 로그인.html로 보내요. -->
+  <main class="auth" id="mypage" hidden>
+    <!-- 왼쪽: 큰 글자 포스터 (코발트) -->
+    <div class="auth-visual stripe-cobalt" aria-hidden="true">
+      <p class="auth-big">MY<br><span>PAGE.</span></p>
+      <p class="auth-sub" id="mypage-greeting">반가워요!</p>
+    </div>
+
+    <!-- 오른쪽: 내 정보 -->
+    <div class="auth-panel">
+      <h1 class="auth-title">내 정보</h1>
+
+      <dl class="mypage-list">
+        <div class="mypage-row">
+          <dt>아이디</dt>
+          <dd id="info-username">-</dd>
+        </div>
+        <div class="mypage-row">
+          <dt>이름</dt>
+          <dd id="info-name">-</dd>
+        </div>
+        <div class="mypage-row">
+          <dt>이메일</dt>
+          <dd id="info-email">-</dd>
+        </div>
+        <div class="mypage-row">
+          <dt>가입한 날짜</dt>
+          <dd id="info-created">-</dd>
+        </div>
+        <div class="mypage-row">
+          <dt>로그인 방법</dt>
+          <dd><span class="mypage-badge" id="info-provider">-</span></dd>
+        </div>
+      </dl>
+
+      <button type="button" class="auth-submit mypage-logout" id="logout-button">로그아웃</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="mypage.js"></script>
+</body>
+</html>

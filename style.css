@@ -1945,3 +1945,132 @@ body:has(.menu-modal[open]) {
     max-width: none;
   }
 }
+
+
+/* =========================================
+   소셜 로그인 (로그인 페이지의 동그란 아이콘)
+   ========================================= */
+.social-login {
+  margin-top: 28px;
+}
+
+/* 가운데 글자 양옆으로 선 */
+.social-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.social-title::before,
+.social-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--charcoal);
+  opacity: 0.25;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+}
+
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--charcoal);
+  border-radius: 50%;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+
+.social-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.social-kakao  { background: #FEE500; }
+.social-google { background: var(--white); }
+.social-naver  { background: #03C75A; }
+.social-naver svg { width: 22px; height: 22px; }
+
+.social-btn:hover .social-icon,
+.social-btn:focus-visible .social-icon {
+  box-shadow: 4px 4px 0 var(--charcoal);
+  transform: translate(-2px, -2px);
+}
+
+.social-btn:focus-visible {
+  outline: none;
+}
+
+.social-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   내 정보 (mypage.html)
+   ========================================= */
+.mypage-list {
+  border-top: 2px solid var(--charcoal);
+}
+
+.mypage-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--charcoal);
+}
+
+.mypage-row dt {
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.mypage-row dd {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;   /* 긴 이메일도 줄바꿈 */
+}
+
+/* 로그인 방법: 알약 모양 */
+.mypage-badge {
+  display: inline-block;
+  padding: 2px 14px;
+  font-size: 14px;
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+}
+
+.mypage-logout {
+  width: 100%;
+  margin-top: 32px;
+}
+
+/* 모바일 햄버거 메뉴: '내 정보'(6번째)도 차례로 올라오게 */
+@media (max-width: 768px) {
+  .menu-open .nav a:nth-child(6) { transition-delay: 0.4s; }
+}
