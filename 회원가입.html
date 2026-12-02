@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>회원가입 · MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a href="index.html" class="logo">MELLOW BEAN</a>
+    <a href="index.html" class="auth-back">← 메인으로</a>
+  </header>
+
+  <main class="auth">
+    <!-- 왼쪽: 큰 글자 포스터 (오렌지) -->
+    <div class="auth-visual stripe-orange" aria-hidden="true">
+      <p class="auth-big">NICE TO<br><span>MEET YOU.</span></p>
+      <p class="auth-sub">골목 안쪽 작은 카페,<br>MELLOW BEAN의 단골이 되어주세요.</p>
+    </div>
+
+    <!-- 오른쪽: 회원가입 입력 -->
+    <div class="auth-panel">
+      <h1 class="auth-title">회원가입</h1>
+
+      <form class="auth-form" id="signup-form">
+        <div class="field">
+          <label for="signup-name">이름</label>
+          <input type="text" id="signup-name" name="name" autocomplete="name" placeholder="홍길동" required>
+        </div>
+        <div class="field">
+          <label for="signup-email">이메일</label>
+          <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="mellow@bean.com" required>
+        </div>
+        <div class="field">
+          <label for="signup-password">비밀번호</label>
+          <input type="password" id="signup-password" name="password" autocomplete="new-password" minlength="6" required aria-describedby="password-hint">
+          <span class="field-hint" id="password-hint">6자 이상</span>
+        </div>
+        <div class="field">
+          <label for="signup-password-check">비밀번호 확인</label>
+          <input type="password" id="signup-password-check" name="passwordCheck" autocomplete="new-password" minlength="6" required>
+        </div>
+
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        <button type="submit" class="auth-submit">가입하기</button>
+      </form>
+
+      <!-- 로그인 페이지로 돌아가는 버튼 -->
+      <div class="auth-switch-row">
+        <p>이미 회원이세요?</p>
+        <a href="로그인.html" class="auth-switch">로그인</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

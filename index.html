@@ -32,6 +32,8 @@
       <a href="#story">이야기</a>
       <a href="#signature">시그니처</a>
     </nav>
+    <!-- 로그인 버튼 (로그인하면 '로그아웃'으로 바뀌어요. auth.js) -->
+    <a href="로그인.html" class="login-btn" id="auth-link">로그인</a>
   </header>
 
   <!-- 모바일에서만 보이는 하단 플로팅 내비 (지금 보고 있는 섹션이 노랗게 표시돼요) -->
@@ -87,33 +89,37 @@
     <!-- 3. 메뉴 (코발트 띠) -->
     <section class="menu stripe-cobalt" id="menu">
       <h2 class="section-title" data-reveal>메뉴</h2>
-      <ul class="menu-list">
-        <li class="menu-item" data-reveal>
-          <div class="menu-thumb"><img src="images/latte-art.jpg" alt="Cream Latte"></div>
-          <div class="menu-info">
-            <h3>Cream Latte</h3>
-            <p>부드러운 크림과 에스프레소가 어우러진 시그니처 라떼</p>
-          </div>
-          <span class="menu-price">6,500</span>
+
+      <!-- 메뉴는 Supabase의 menus 표에서 불러와요 (menu.js) -->
+      <p class="menu-status" id="menu-status">메뉴를 불러오는 중이에요…</p>
+      <ul class="menu-grid" id="menu-grid"></ul>
+      <nav class="menu-pagination" id="menu-pagination" aria-label="메뉴 페이지" hidden></nav>
+
+      <!-- 메뉴 카드 1개의 모양 (menu.js가 메뉴 수만큼 복사해서 채워요) -->
+      <template id="menu-card-template">
+        <li>
+          <button class="menu-card" type="button">
+            <span class="menu-card-image"><img src="" alt=""></span>
+            <span class="menu-card-name"></span>
+            <span class="menu-card-desc"></span>
+            <span class="menu-card-price"></span>
+          </button>
         </li>
-        <li class="menu-item" data-reveal style="--delay: 0.12s">
-          <div class="menu-thumb"><img src="images/tiramisu.jpg" alt="Classic Tiramisu"></div>
-          <div class="menu-info">
-            <h3>Classic Tiramisu</h3>
-            <p>진한 마스카포네 크림과 커피 향을 담은 수제 티라미수</p>
-          </div>
-          <span class="menu-price">7,000</span>
-        </li>
-        <li class="menu-item" data-reveal style="--delay: 0.24s">
-          <div class="menu-thumb"><img src="images/lemon-ade.jpg" alt="Mellow Ade"></div>
-          <div class="menu-info">
-            <h3>Mellow Ade</h3>
-            <p>레몬과 허브를 사용한 상큼한 시그니처 에이드</p>
-          </div>
-          <span class="menu-price">6,000</span>
-        </li>
-      </ul>
+      </template>
     </section>
+
+    <!-- 메뉴 설명 팝업 (메뉴 카드를 누르면 열려요) -->
+    <dialog class="menu-modal" id="menu-modal" aria-labelledby="modal-name">
+      <div class="menu-modal-box">
+        <button class="menu-modal-close" id="modal-close" type="button" aria-label="닫기">×</button>
+        <div class="menu-modal-image"><img id="modal-image" src="" alt=""></div>
+        <div class="menu-modal-body">
+          <h3 id="modal-name"></h3>
+          <p id="modal-desc"></p>
+          <span class="menu-modal-price" id="modal-price"></span>
+        </div>
+      </div>
+    </dialog>
 
     <!-- 4. 소개 · 오시는 길 (오렌지 띠) -->
     <section class="about stripe-orange" id="about">
@@ -298,6 +304,11 @@
     <span class="to-top-arrow" aria-hidden="true">↑</span>
   </button>
 
+  <!-- Supabase 연결 도구 (인터넷에서 불러와요) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
   <script src="script.js"></script>
+  <script src="menu.js"></script>
+  <script src="auth.js"></script>
 </body>
 </html>

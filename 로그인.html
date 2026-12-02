@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>로그인 · MELLOW BEAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a href="index.html" class="logo">MELLOW BEAN</a>
+    <a href="index.html" class="auth-back">← 메인으로</a>
+  </header>
+
+  <main class="auth">
+    <!-- 왼쪽: 큰 글자 포스터 (코발트) -->
+    <div class="auth-visual stripe-cobalt" aria-hidden="true">
+      <p class="auth-big">HELLO<br><span>AGAIN.</span></p>
+      <p class="auth-sub">오늘도 천천히 한 잔,<br>다시 와주셔서 반가워요.</p>
+    </div>
+
+    <!-- 오른쪽: 로그인 입력 -->
+    <div class="auth-panel">
+      <h1 class="auth-title">로그인</h1>
+
+      <form class="auth-form" id="login-form">
+        <div class="field">
+          <label for="login-email">이메일</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" placeholder="mellow@bean.com" required>
+        </div>
+        <div class="field">
+          <label for="login-password">비밀번호</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        <button type="submit" class="auth-submit">로그인</button>
+      </form>
+
+      <!-- 회원가입 페이지로 가는 버튼 -->
+      <div class="auth-switch-row">
+        <p>아직 회원이 아니세요?</p>
+        <a href="회원가입.html" class="auth-switch">회원가입</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

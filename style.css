@@ -33,6 +33,7 @@ body {
   background: var(--yellow);
   line-height: 1.7;
   letter-spacing: -0.01em;
+  word-break: keep-all;   /* 한글이 단어 중간에서 잘리지 않게 */
   overflow-x: hidden;
 }
 
@@ -43,6 +44,11 @@ img {
 
 a {
   color: inherit;
+}
+
+/* hidden 속성이 붙은 요소는 항상 숨기기 (menu.js가 사용) */
+[hidden] {
+  display: none !important;
 }
 
 /* 메뉴를 눌러 이동했을 때 제목이 Header에 가려지지 않게 */
@@ -336,102 +342,342 @@ section,
   padding: 120px var(--side);
 }
 
-.menu-list {
+/* 메뉴 카드 격자: 한 줄에 4칸, 넘치면 다음 줄로 (menu.js가 Supabase에서 채워요) */
+.menu-grid {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 56px 28px;
 }
 
-.menu-item {
-  position: relative;
+/* 카드 하나 (누르면 설명 팝업이 열려요) */
+.menu-card {
   display: flex;
-  align-items: center;
-  gap: 32px;
-  padding: 28px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4); /* 줄 사이 얇은 선 */
-  transition: color 0.4s var(--ease);
+  flex-direction: column;
+  width: 100%;
+  padding: 20px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);   /* 얇은 선 */
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  /* 페이지가 바뀔 때마다 카드가 차례로 올라와요 (--i 는 카드 순서) */
+  animation: card-in 0.6s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-.menu-item:first-child {
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
+.menu-card:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 8px;
+  border-radius: 8px;
 }
 
-/* 마우스를 올리면 왼쪽에서 노란색이 쭉 차오르는 효과 */
-.menu-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--yellow);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s var(--ease);
-  z-index: 0;
-}
-
-.menu-item > * {
+/* 정사각형 사진: 마우스를 올리면 동그랗게 바뀌며 기울어져요 */
+.menu-card-image {
   position: relative;
-  z-index: 1;
-}
-
-.menu-item:hover {
-  color: var(--charcoal);
-}
-
-.menu-item:hover::before {
-  transform: scaleX(1);
-}
-
-/* 정사각형 사진: 마우스를 올리면 커지면서 기울어져요 */
-.menu-thumb {
-  width: 110px;
-  height: 110px;
-  flex-shrink: 0;
-  border-radius: 20px;
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 18px;
   overflow: hidden;
-  transition: transform 0.5s var(--ease), border-radius 0.5s var(--ease);
+  border: 3px solid var(--charcoal);
+  border-radius: 24px;
+  background: var(--yellow);
+  transition: border-radius 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
-.menu-thumb img {
+.menu-card-image img {
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s var(--ease);
 }
 
-.menu-item:hover .menu-thumb {
-  transform: scale(1.15) rotate(-6deg);
+/* 오른쪽 위 '+' 스티커: 눌러서 자세히 볼 수 있다는 표시 */
+.menu-card-image::after {
+  content: '+';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: var(--charcoal);
+  border: 2px solid var(--charcoal);
   border-radius: 50%;
+  font-size: 24px;
+  font-weight: 800;
+  scale: 0;
+  transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.menu-info {
-  flex: 1;
-  transition: transform 0.5s var(--ease);
+.menu-card:hover .menu-card-image {
+  border-radius: 50%;
+  transform: rotate(-4deg);
 }
 
-.menu-item:hover .menu-info {
-  transform: translateX(12px);
+.menu-card:hover .menu-card-image img {
+  transform: scale(1.12);
 }
 
-.menu-info h3 {
+.menu-card:hover .menu-card-image::after {
+  scale: 1;
+}
+
+.menu-card-name {
   font-family: var(--font-en);
-  font-weight: 400;
-  font-size: clamp(28px, 4vw, 52px);
+  font-size: clamp(22px, 2.2vw, 32px);
   line-height: 1.1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  margin-bottom: 6px;
 }
 
-.menu-info p {
+/* 설명은 카드에서 2줄까지만 (전체는 팝업에서) */
+.menu-card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 6px 0 10px;
+  font-size: 14px;
   opacity: 0.85;
 }
 
-.menu-price {
+.menu-card-price {
+  margin-top: auto;
   font-family: var(--font-en);
-  font-size: clamp(28px, 4vw, 52px);
+  font-size: clamp(22px, 2.2vw, 30px);
   color: var(--yellow);
-  transition: color 0.4s, transform 0.5s var(--ease);
+  transition: color 0.3s;
 }
 
-.menu-item:hover .menu-price {
+.menu-card:hover .menu-card-price {
   color: var(--orange);
-  transform: scale(1.1);
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+/* 불러오는 중 / 오류 안내 문구 */
+.menu-status {
+  padding: 40px 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* 페이지 번호 (메뉴가 12개를 넘으면 나타나요) */
+.menu-pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 72px;
+}
+
+.menu-pagination[hidden] {
+  display: none;
+}
+
+.menu-pagination button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  background: none;
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  border-radius: 999px;
+  font-family: var(--font-en);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.menu-pagination button:hover:not(:disabled) {
+  background: var(--yellow);
+  color: var(--charcoal);
+  transform: translateY(-3px);
+}
+
+.menu-pagination button.is-current {
+  background: var(--yellow);
+  color: var(--charcoal);
+}
+
+.menu-pagination button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ---------- 메뉴 설명 팝업 ---------- */
+.menu-modal {
+  width: min(880px, 92vw);
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--charcoal);
+  overflow: visible;
+}
+
+/* 팝업 뒤 배경: 어둡고 흐리게 */
+.menu-modal::backdrop {
+  background: rgba(26, 26, 26, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* 팝업이 열려 있는 동안 뒤 페이지 스크롤 막기 */
+body:has(.menu-modal[open]) {
+  overflow: hidden;
+}
+
+.menu-modal-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--yellow);
+  border: 3px solid var(--charcoal);
+  border-radius: 32px;
+  box-shadow: 14px 14px 0 var(--charcoal);
+}
+
+/* 열릴 때 톡 튀어나오기 */
+.menu-modal[open] .menu-modal-box {
+  animation: modal-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.85) rotate(-3deg); }
+}
+
+.menu-modal-image {
+  border-right: 3px solid var(--charcoal);
+  background: var(--white);
+}
+
+.menu-modal-image img {
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.menu-modal-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 40px 40px;
+}
+
+.menu-modal-body h3 {
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 60px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.menu-modal-body p {
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.menu-modal-price {
+  align-self: flex-start;
+  padding: 4px 20px;
+  background: var(--cobalt);
+  color: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+  font-family: var(--font-en);
+  font-size: 28px;
+}
+
+/* 닫기 버튼: 마우스를 올리면 빙글 */
+.menu-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  background: var(--charcoal);
+  color: var(--yellow);
+  border: none;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: rotate 0.4s var(--ease), background 0.3s;
+}
+
+.menu-modal-close:hover {
+  rotate: 90deg;
+  background: var(--orange);
+}
+
+/* ---------- 메뉴 반응형 ---------- */
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 16px;
+  }
+
+  .menu-card-image {
+    border-radius: 16px;
+    margin-bottom: 12px;
+  }
+
+  .menu-card-desc {
+    font-size: 13px;
+  }
+
+  .menu-pagination {
+    margin-top: 48px;
+  }
+
+  /* 팝업: 사진 위, 글 아래 */
+  .menu-modal-box {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--charcoal);
+  }
+
+  .menu-modal-image {
+    border-right: none;
+    border-bottom: 3px solid var(--charcoal);
+  }
+
+  .menu-modal-image img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu-modal-body {
+    padding: 28px 24px 32px;
+  }
+
+  .menu-modal-body p {
+    font-size: 15px;
+  }
+}
+
+/* 터치 화면에서는 '마우스 올림' 효과가 눌린 채로 남지 않게 */
+@media (hover: none) {
+  .menu-card:hover .menu-card-image { border-radius: 24px; transform: none; }
+  .menu-card:hover .menu-card-image img { transform: none; }
+  .menu-card:hover .menu-card-image::after { scale: 0; }
+  .menu-card:hover .menu-card-price { color: var(--yellow); }
 }
 
 /* ---------- 4. 소개 · 오시는 길 ---------- */
@@ -1300,11 +1546,6 @@ section,
     font-size: 19px;
   }
 
-  .menu-info h3,
-  .menu-price {
-    font-size: clamp(20px, 6vw, 32px);
-  }
-
   .zoom-quote {
     font-size: clamp(24px, 7vw, 44px);
   }
@@ -1342,21 +1583,6 @@ section,
 
   .menu {
     padding: 80px var(--side);
-  }
-
-  .menu-item {
-    gap: 16px;
-    padding: 20px 8px;
-  }
-
-  .menu-thumb {
-    width: 72px;
-    height: 72px;
-    border-radius: 14px;
-  }
-
-  .menu-info p {
-    font-size: 14px;
   }
 
   .about-desc {
@@ -1444,16 +1670,6 @@ section,
     font-size: 21px;
   }
 
-  .menu-item {
-    gap: 12px;
-    padding: 18px 4px;
-  }
-
-  .menu-thumb {
-    width: 60px;
-    height: 60px;
-  }
-
   .tape span {
     font-size: 18px;
   }
@@ -1467,12 +1683,265 @@ section,
   }
 }
 
-/* 터치 화면에서는 '마우스 올림' 효과가 눌린 채로 남지 않게 */
-@media (hover: none) {
-  .menu-item:hover::before { transform: scaleX(0); }
-  .menu-item:hover { color: inherit; }
-  .menu-item:hover .menu-thumb,
-  .menu-item:hover .menu-info,
-  .menu-item:hover .menu-price { transform: none; }
-  .menu-item:hover .menu-price { color: var(--yellow); }
+
+/* =========================================
+   로그인 버튼 (메인 Header)
+   ========================================= */
+.nav {
+  margin-left: auto;          /* 메뉴 글자를 오른쪽으로 모으고, 그 옆에 로그인 버튼 */
+}
+
+.login-btn {
+  margin-left: 36px;
+  padding: 8px 20px;
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, transform 0.3s var(--ease);
+}
+
+.login-btn:hover {
+  background: var(--charcoal);
+  color: var(--yellow);
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 1024px) {
+  .login-btn { margin-left: 22px; }
+}
+
+/* 모바일: 로고 · · · [로그인] (햄버거) */
+@media (max-width: 768px) {
+  .login-btn {
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  .menu-toggle {
+    order: 2;
+  }
+}
+
+
+/* =========================================
+   로그인 · 회원가입 페이지
+   왼쪽 큰 글자 포스터 + 오른쪽 입력칸
+   ========================================= */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px var(--side);
+}
+
+.auth-back {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.auth {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding: 8px var(--side) 64px;
+}
+
+/* 포스터 카드 */
+.auth-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 560px;
+  padding: 48px;
+  border: 2px solid var(--charcoal);
+  border-radius: 32px;
+  box-shadow: 8px 8px 0 var(--charcoal);
+  animation: fade-up 0.8s var(--ease) both;
+}
+
+.auth-big {
+  font-family: var(--font-en);
+  font-size: clamp(64px, 8.5vw, 140px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+.stripe-cobalt .auth-big span { color: var(--yellow); }
+.stripe-orange .auth-big span { color: var(--white); }
+
+.auth-sub {
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 입력 영역 */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  animation: fade-up 0.8s var(--ease) 0.15s both;
+}
+
+.auth-title {
+  font-family: var(--font-ko);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  margin-bottom: 36px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.field input {
+  font: inherit;
+  font-size: 17px;
+  padding: 14px 18px;
+  color: var(--charcoal);
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 14px;
+  transition: box-shadow 0.2s, transform 0.2s var(--ease);
+}
+
+/* 입력칸을 누르면 살짝 떠오르며 그림자 */
+.field input:focus {
+  outline: none;
+  box-shadow: 4px 4px 0 var(--cobalt);
+  transform: translate(-2px, -2px);
+}
+
+.field-hint {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.auth-message {
+  min-height: 1.7em;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.auth-message.is-error   { color: #B3261E; }
+.auth-message.is-success { color: var(--cobalt); }
+
+.auth-submit {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 16px;
+  color: var(--yellow);
+  background: var(--charcoal);
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
+}
+
+.auth-submit:hover {
+  color: var(--charcoal);
+  background: var(--orange);
+  box-shadow: 4px 4px 0 var(--charcoal);
+  transform: translate(-2px, -2px);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  box-shadow: none;
+  transform: none;
+}
+
+/* 회원가입 ↔ 로그인 이동 버튼 */
+.auth-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 2px solid var(--charcoal);
+  font-weight: 600;
+}
+
+.auth-switch {
+  padding: 10px 24px;
+  border: 2px solid var(--charcoal);
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.auth-switch:hover {
+  color: var(--white);
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+}
+
+@media (max-width: 768px) {
+  .auth-header {
+    padding: 16px var(--side);
+  }
+
+  .auth {
+    grid-template-columns: 1fr;
+    align-content: start;     /* 남는 높이로 포스터가 늘어나지 않게 */
+    gap: 36px;
+  }
+
+  .auth-visual {
+    min-height: 0;
+    padding: 32px 28px;
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--charcoal);
+  }
+
+  .auth-big {
+    font-size: clamp(52px, 16vw, 88px);
+  }
+
+  .auth-sub {
+    font-size: 16px;
+  }
+
+  .auth-panel {
+    max-width: none;
+  }
 }
